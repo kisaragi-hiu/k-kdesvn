@@ -255,20 +255,20 @@ program
     mkdirSync("stable.templates");
     // again, these symlink targets are relative to the symlink itself
     symlinkSync(
-      path.join("..", "l10n-templates", "stable5"),
+      path.join("..", "l10n-umbrella", "l10n-templates", "stable5"),
       path.join("stable.templates", "kf5"),
     );
     symlinkSync(
-      path.join("..", "l10n-templates", "stable6"),
+      path.join("..", "l10n-umbrella", "l10n-templates", "stable6"),
       path.join("stable.templates", "kf6"),
     );
     mkdirSync("templates");
     symlinkSync(
-      path.join("..", "l10n-templates", "trunk5"),
+      path.join("..", "l10n-umbrella", "l10n-templates", "trunk5"),
       path.join("templates", "kf5"),
     );
     symlinkSync(
-      path.join("..", "l10n-templates", "trunk6"),
+      path.join("..", "l10n-umbrella", "l10n-templates", "trunk6"),
       path.join("templates", "kf6"),
     );
 
