@@ -345,7 +345,9 @@ program
   )
   .action(async () => {
     // just... sure. personal tool, after all.
-    await $$`git status --short | sed 's/^...//' | parallel msgcat '{}' -o '{}' `;
+    await $({
+      verbose: true,
+    })`git status --short | sed 's/^...//' | parallel msgcat '{}' -o '{}' `;
   });
 
 program
