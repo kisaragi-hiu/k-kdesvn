@@ -136,8 +136,11 @@ function setupLanguageSymlinks(lang: string) {
   }
   const termsInKf6 = path.join("kf6", "lokalize-files", "terms.tbx");
   if (existsSync(path.join(trunk, termsInKf6))) {
-    symlinkSync(path.join("..", termsInKf6), path.join(trunk, "terms.tbx"));
-    symlinkSync(path.join("..", termsInKf6), path.join(stable, "terms.tbx"));
+    symlinkSync(termsInKf6, path.join(trunk, "terms.tbx"));
+    symlinkSync(
+      path.join("..", trunk, termsInKf6),
+      path.join(stable, "terms.tbx"),
+    );
   }
 }
 
