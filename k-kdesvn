@@ -338,6 +338,17 @@ This updates the umbrella repository as well as submodules.`,
   });
 
 program
+  .command("format-changes")
+  .description(
+    `Format all changed files with msgcat to minimize diffs.
+  Run this in a git repository.`,
+  )
+  .action(async () => {
+    // just... sure. personal tool, after all.
+    await $$`git status --short | sed 's/^...//' | parallel msgcat '{}' -o '{}' `;
+  });
+
+program
   .command("pocount")
   .summary("Show stats of the current folder with pocount.")
   .action(async () => {
